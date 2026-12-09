@@ -1,0 +1,185 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-bottom": 0,
+
+    "modules-left": [
+        "tray",
+        "hyprland/workspaces",
+        // "hyprland/mode"
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "network"
+    ],
+    "modules-right": [
+        "idle_inhibitor",
+        "pulseaudio",
+        "cpu",
+        "memory",
+        "backlight",
+        "battery",
+        "power-profiles-daemon",
+        "clock",
+        "custom/power"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": true,
+        "sort-by": "number",
+        "format": "{name}",
+        // "persistent-workspaces": {
+        //     "*": 5
+        // }
+    },
+
+    "hyprland/mode": {
+        "format": "<span style=\"italic\">{}</span>",
+        "tooltip": false
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "separate-outputs": true,
+        "max-length": 48,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "firefox  $1",
+            "(.*) - Mozilla Firefox": "firefox  $1"
+        }
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        },
+        "tooltip-format-activated": "Idle inhibitor on",
+        "tooltip-format-deactivated": "Idle inhibitor off"
+    },
+
+    "pulseaudio": {
+        "scroll-step": 2,
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  muted",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "tooltip-format": "Volume {volume}%"
+    },
+
+    "network": {
+        "interval": 1,
+        "format-wifi": "{bandwidthDownBits} \u2b07  {bandwidthUpBits} \u2b06",
+        "format-ethernet": "{bandwidthDownBits} \u2b07  {bandwidthUpBits} \u2b06",
+        "format-disconnected": "disconnected",
+        "format-disabled": "disconnected",
+        "format-linked": "no ip",
+        "tooltip-format-wifi": "{essid}\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}  {ipaddr}",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "  {usage}%",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        },
+        "on-click": "footclient -T waybar_htop -e htop"
+    },
+
+    "memory": {
+        "interval": 2,
+        "format": "  {percentage}%",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        },
+        "on-click": "footclient -T waybar_htop -e htop"
+    },
+
+    "backlight": {
+        "format": "{icon}  {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip-format": "Brightness {percent}%",
+        // "on-scroll-down": "brightnessctl -c backlight set 5%-",
+        // "on-scroll-up": "brightnessctl -c backlight set +5%"
+        "min-brightness": 1
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-full": "{icon}  full",
+        "format-charging": "\uf0e7  {capacity}%",
+        "format-plugged": "\uf1e6  {capacity}%",
+        "format-alt": "{icon}  {time}",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "{capacity}%\n{time}"
+    },
+
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip": true,
+        "tooltip-format": "{profile}\nClick to cycle",
+        "format-icons": {
+            "default": "\uf24e",
+            "balanced": "\uf24e ",
+            "power-saver": "\uf06c",
+            "performance": "\uf0e7"
+        }
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "{:L%H:%M}",
+        "format-alt": "{:L%a %d %b}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#c0caf5'><b>{}</b></span>",
+                "days": "<span color='#a9b1d6'>{}</span>",
+                "weeks": "<span color='#565f89'>{}</span>",
+                "weekdays": "<span color='#7dcfff'><b>{}</b></span>",
+                "today": "<span color='#ff007c'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    // Placeholder only. No shutdown/reboot/suspend is wired up.
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": true,
+        "tooltip-format": "Power — placeholder, not wired"
+    }
+}

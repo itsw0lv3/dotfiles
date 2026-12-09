@@ -1,0 +1,330 @@
+/* Cyberpunk HUD
+ * Tokyo Night Storm background, neon borders per section.
+ * Text matches the section border. Module fills stay empty so the
+ * bar background shows through.
+ *
+ * GTK CSS has no var(), so the palette is @define-color.
+ * alpha() tints the same color for the glow.
+ */
+
+@define-color bg #24283b;
+@define-color bg_dark #1f2335;
+@define-color gutter #3b4261;
+@define-color fg #c0caf5;
+@define-color comment #565f89;
+@define-color cyan #7dcfff;      /* workspaces */
+@define-color blue #7aa2f7;      /* window, balanced */
+@define-color blue1 #2ac3de;     /* network */
+@define-color blue5 #89ddff;     /* tray */
+@define-color magenta #bb9af7;   /* sound, clock */
+@define-color magenta2 #ff007c;  /* mode, critical blink */
+@define-color green #9ece6a;     /* cpu, battery, saver */
+@define-color green1 #73daca;    /* memory */
+@define-color yellow #e0af68;    /* warning, idle off */
+@define-color orange #ff9e64;    /* brightness */
+@define-color red #f7768e;       /* power, urgent, critical */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", "Font Awesome 6 Free", sans-serif;
+    font-size: 14px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: @bg;
+    color: @fg;
+    border-bottom: 1px solid @bg_dark;
+}
+
+button {
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+}
+
+button:hover {
+    background: inherit;
+    box-shadow: none;
+}
+
+/* Shared panel: border only, storm showing through. */
+#workspaces,
+#mode,
+#idle_inhibitor,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#backlight,
+#battery,
+#power-profiles-daemon,
+#clock,
+#tray,
+#custom-power {
+    background: transparent;
+    margin: 6px 4px;
+    padding: 0 10px;
+    border: 1px solid @gutter;
+    border-radius: 0;
+}
+
+/* Workspaces — cyan frame, numbers inside. */
+#workspaces {
+    padding: 0 2px;
+    border-color: @cyan;
+    color: @cyan;
+    box-shadow: 0 0 6px alpha(@cyan, 0.28);
+}
+
+#workspaces button {
+    padding: 0 7px;
+    margin: 0;
+    color: @comment;
+    background: transparent;
+    border: none;
+    box-shadow: inset 0 -1px @gutter;
+}
+
+#workspaces button.empty {
+    color: @gutter;
+    box-shadow: none;
+}
+
+#workspaces button.visible {
+    color: @blue;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    color: @cyan;
+    background: transparent;
+    box-shadow: inset 0 -2px @cyan;
+}
+
+#workspaces button.urgent {
+    color: @red;
+    background: transparent;
+    box-shadow: inset 0 -2px @red;
+}
+
+#workspaces button:hover {
+    color: @fg;
+    background: transparent;
+}
+
+/* Submap / mode — only present while a mode is active. */
+#mode {
+    color: @magenta2;
+    border-color: @magenta2;
+    box-shadow: 0 0 6px alpha(@magenta2, 0.35);
+    font-style: italic;
+}
+
+/* App name — plain text, no frame. */
+#window {
+    color: @blue;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 6px 4px;
+    padding: 0 10px;
+}
+
+#window label {
+    color: @blue;
+}
+
+/* Idle inhibitor — yellow idle, green when held awake. */
+#idle_inhibitor {
+    color: @yellow;
+    border-color: @yellow;
+    box-shadow: 0 0 6px alpha(@yellow, 0.28);
+    padding: 0 12px;
+}
+
+#idle_inhibitor.activated {
+    color: @green;
+    border-color: @green;
+    box-shadow: 0 0 6px alpha(@green, 0.35);
+}
+
+/* Sound. */
+#pulseaudio {
+    color: @magenta;
+    border-color: @magenta;
+    box-shadow: 0 0 6px alpha(@magenta, 0.3);
+}
+
+#pulseaudio.muted {
+    color: @comment;
+    border-color: @comment;
+    box-shadow: none;
+}
+
+/* Network speed. Name stays in the tooltip. */
+#network {
+    color: @blue1;
+    border-color: @blue1;
+    box-shadow: 0 0 6px alpha(@blue1, 0.28);
+}
+
+#network.disconnected,
+#network.disabled {
+    color: @red;
+    border-color: @red;
+    box-shadow: 0 0 6px alpha(@red, 0.35);
+}
+
+/* CPU — green, then warning / critical. */
+#cpu {
+    color: @green;
+    border-color: @green;
+    box-shadow: 0 0 6px alpha(@green, 0.28);
+}
+
+#cpu.warning {
+    color: @yellow;
+    border-color: @yellow;
+    box-shadow: 0 0 6px alpha(@yellow, 0.35);
+}
+
+#cpu.critical {
+    color: @red;
+    border-color: @red;
+    box-shadow: 0 0 8px alpha(@red, 0.55);
+    animation-name: edge-critical;
+    animation-duration: 1.2s;
+    animation-timing-function: steps(2);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* RAM. */
+#memory {
+    color: @green1;
+    border-color: @green1;
+    box-shadow: 0 0 6px alpha(@green1, 0.28);
+}
+
+#memory.warning {
+    color: @yellow;
+    border-color: @yellow;
+    box-shadow: 0 0 6px alpha(@yellow, 0.35);
+}
+
+#memory.critical {
+    color: @red;
+    border-color: @red;
+    box-shadow: 0 0 8px alpha(@red, 0.55);
+    animation-name: edge-critical;
+    animation-duration: 1.2s;
+    animation-timing-function: steps(2);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Brightness. */
+#backlight {
+    color: @orange;
+    border-color: @orange;
+    box-shadow: 0 0 6px alpha(@orange, 0.3);
+}
+
+/* Battery. */
+#battery {
+    color: @green;
+    border-color: @green;
+    box-shadow: 0 0 6px alpha(@green, 0.28);
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @cyan;
+    border-color: @cyan;
+    box-shadow: 0 0 6px alpha(@cyan, 0.35);
+}
+
+#battery.warning:not(.charging) {
+    color: @yellow;
+    border-color: @yellow;
+    box-shadow: 0 0 6px alpha(@yellow, 0.35);
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    border-color: @red;
+    box-shadow: 0 0 8px alpha(@red, 0.55);
+    animation-name: edge-critical;
+    animation-duration: 1.2s;
+    animation-timing-function: steps(2);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Power profile: saver / balanced / power. */
+#power-profiles-daemon {
+    color: @blue;
+    border-color: @blue;
+    box-shadow: 0 0 6px alpha(@blue, 0.28);
+}
+
+#power-profiles-daemon.balanced {
+    color: @blue;
+    border-color: @blue;
+}
+
+#power-profiles-daemon.power-saver {
+    color: @green;
+    border-color: @green;
+    box-shadow: 0 0 6px alpha(@green, 0.35);
+}
+
+#power-profiles-daemon.performance {
+    color: @red;
+    border-color: @red;
+    box-shadow: 0 0 8px alpha(@red, 0.45);
+}
+
+/* Clock. Click toggles time / date. Hover shows the calendar. */
+#clock {
+    color: @magenta;
+    border-color: @magenta;
+    box-shadow: 0 0 6px alpha(@magenta, 0.3);
+}
+
+/* Tray — frame only; icons keep their own colors. */
+#tray {
+    border-color: @blue5;
+    box-shadow: 0 0 6px alpha(@blue5, 0.22);
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* Power placeholder. */
+#custom-power {
+    color: @red;
+    border-color: @red;
+    box-shadow: 0 0 6px alpha(@red, 0.35);
+    font-size: 15px;
+    padding: 0 12px;
+    margin-right: 8px;
+}
+
+@keyframes edge-critical {
+    to {
+        color: @magenta2;
+        border-color: @magenta2;
+        box-shadow: 0 0 10px alpha(@magenta2, 0.7);
+    }
+}

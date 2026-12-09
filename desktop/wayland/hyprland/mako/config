@@ -1,0 +1,111 @@
+# Mako — Tokyo Night Storm
+# https://github.com/folke/tokyonight
+#
+# Reload after edits: makoctl reload
+
+# Palette
+# bg          #24283b
+# bg_dark     #1f2335
+# highlight   #292e42
+# terminal    #414868
+# fg          #c0caf5
+# fg_dark     #a9b1d6
+# comment     #565f89
+# blue        #7aa2f7
+# cyan        #7dcfff
+# green       #9ece6a
+# yellow      #e0af68
+# orange      #ff9e64
+# red         #f7768e
+# magenta     #bb9af7
+
+font=Iosevka 10
+background-color=#24283bee
+text-color=#c0caf5
+width=380
+height=150
+# Matches gaps_out in the Hyprland config so popups sit in the same margin as windows.
+outer-margin=8
+margin=8
+padding=10,14
+border-size=2
+border-color=#7aa2f7
+# Hyprland rounding is 0; keep notifications square to match.
+border-radius=0
+progress-color=over #7aa2f7
+icons=1
+max-icon-size=48
+icon-location=left
+markup=1
+actions=1
+history=1
+max-history=20
+
+format=<b>%s</b>\n<span foreground="#a9b1d6">%b</span>
+text-alignment=left
+default-timeout=5000
+ignore-timeout=1
+group-by=app-name
+max-visible=5
+sort=-time
+
+# overlay keeps notifications visible over fullscreen windows.
+layer=overlay
+anchor=top-right
+
+on-button-left=invoke-default-action
+on-button-right=dismiss
+on-button-middle=dismiss-all
+# Uncomment if you want a rofi action picker instead of dismissing all:
+# on-button-middle=exec makoctl menu -n "$id" -- rofi -dmenu -p 'Notification'
+
+[urgency=low]
+border-color=#565f89
+text-color=#a9b1d6
+default-timeout=2500
+
+[urgency=normal]
+border-color=#7aa2f7
+
+[urgency=critical]
+background-color=#2b2033ee
+border-color=#f7768e
+default-timeout=0
+
+[app-name=Spotify]
+border-color=#9ece6a
+
+[desktop-entry=discord]
+border-color=#7aa2f7
+
+# Freedesktop IM / mail categories. category is an exact match, not a regex.
+[category=im]
+border-color=#bb9af7
+
+[category=email]
+border-color=#bb9af7
+
+# Volume / brightness scripts usually set a progress hint.
+# summary~ is a POSIX extended regex (no (?i)).
+[summary~="([Vv]olume|[Bb]rightness)"]
+border-color=#7dcfff
+default-timeout=2000
+
+[grouped]
+format=<span foreground="#7aa2f7">(%g)</span> <b>%s</b>\n<span foreground="#a9b1d6">%b</span>
+
+[hidden]
+format=<span foreground="#565f89">+%h more</span>
+border-color=#414868
+text-color=#565f89
+
+# Toggle with: makoctl mode -t do-not-disturb
+# Critical notifications still come through.
+[mode=do-not-disturb]
+invisible=1
+
+[mode=do-not-disturb urgency=critical]
+invisible=0
+background-color=#2b2033ee
+border-color=#f7768e
+default-timeout=0

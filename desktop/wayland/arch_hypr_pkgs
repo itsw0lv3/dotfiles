@@ -1,0 +1,45 @@
+nvidia -- get more --
+hyprland -- get more --
+
+waybar
+kitty
+mako
+wl-clipboard
+wl-clip-persist
+nwg-look
+qt5ct
+qt6ct
+kvantum
+
+git
+curl
+wget
+rsync
+fd
+fzf
+
+debugedit
+fakeroot
+pkgconfig
+gcc
+
+gnome-keyring
+libsecret
+seahorse
+
+thunar
+thunar-volman
+gvfs xarchiver
+thunar-archive-plugin
+tumbler
+ffmpegthumbnailer
+
+-- need fonts --
+ttc-iosevka
+ttf-dejavu
+ttf-jetbrains-mono
+ttf-iosevka-nerd
+ttf-dejavu-nerd
+ttf-jetbrains-mono-nerd
+
+-- need to install --
